@@ -162,14 +162,20 @@ class RotNCollections:
         "Hello Builder": SongData(164, "Hello Builder", "Hatsune Miku 2", 7, 14, 20, 27),
         "Wonder Style": SongData(165, "Wonder Style", "Hatsune Miku 2", 5, 11, 16, 25),
         "My One and Oni": SongData(166, "My One and Oni", "Hatsune Miku 2", 6, 11, 17, 23),
-        #Conga
+        # Conga
         "Konga Conga Kappa": SongData(167, "Konga Conga Kappa", "Crypt of the Necrodancer", 3, 11, 16, 24),
-        #Mystery Skulls
+        # Mystery Skulls
         "Freaking Out": SongData(168, "Freaking Out", "Mystery Skulls", 4, 10, 18, 24),
         "Hellbent (feat. Snowblood)": SongData(169, "Hellbent (feat. Snowblood)", "Mystery Skulls", 4, 10, 16, 23),
         "Ghost": SongData(170, "Ghost", "Mystery Skulls", 3, 9, 16, 25),
         "The Future": SongData(171, "The Future", "Mystery Skulls", 4, 9, 17, 24),
         "When I'm with You": SongData(172, "When I'm with You", "Mystery Skulls", 4, 9, 15, 22),
+        # Hololive 2
+        "I I I": SongData(182, "I I I", "Hololive 2", 4, 10, 17, 25),
+        "もぐもぐYUMMY！": SongData(183, "もぐもぐYUMMY！", "Hololive 2", 4, 9, 14, 22),
+        "The Grim Reaper is a Live-Streamer": SongData(184, "The Grim Reaper is a Live-Streamer", "Hololive 2", 5, 11, 20, 26),
+        "POP-TALK": SongData(185, "POP-TALK", "Hololive 2", 6, 12, 17, 23),
+        "PSYCHO": SongData(186, "PSYCHO", "Hololive 2", 5, 13, 19, 27),
     }
 
     EXTRA_DATA: Dict[str, ExtraSongData] = {
@@ -199,6 +205,7 @@ class RotNCollections:
         "Ultra Creepy",
         "The Girl Who Glitched (Ai.Mi's Theme)",
         "My One and Oni",
+        "PSYCHO",
     ]
 
     FREE_PACKS: List[str] = [
@@ -234,6 +241,7 @@ class RotNCollections:
         "Omega Strikers",
         "Hatsune Miku 2",
         "Mystery Skulls",
+        "Hololive 2",
     ]
 
     DLC_SONGS: List[str] = []
