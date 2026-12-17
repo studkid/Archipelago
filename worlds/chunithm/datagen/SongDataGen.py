@@ -47,13 +47,14 @@ with request.urlopen("https://dp4p6x0xfi5o9.cloudfront.net/chunithm/data.json") 
 
         file.write("}")
 
-        file.write("\n\ngroups = {\n")
+        file.write("\n\nVERSIONS = {\n")
         for ver in data["versions"]:
             file.write(f"    \"{ver["version"]}\": {{name for name, data, in SONG_DATA.items() if data.version == \"{ver["version"]}\"}},\n")
+        file.write("}\n\nCATEGORIES = {\n")
         
         for cat in data["categories"]:
             file.write(f"    \"{cat["category"]}\": {{name for name, data, in SONG_DATA.items() if data.category == \"{cat["category"]}\"}},\n")
-        file.write("}")
+        file.write("}\n\ngroups = {**VERSIONS, **CATEGORIES}")
 
 with open("worlds/chunithm/datagen/chuniSongData.json", "w") as file:
     file.write(json.dumps(songList))

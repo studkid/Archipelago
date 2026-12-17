@@ -94,16 +94,16 @@ with request.urlopen("https://dp4p6x0xfi5o9.cloudfront.net/maimai/data.json") as
             
         file.write("}")
 
-        file.write("\n\ngroups = {\n")
+        file.write("\n\nVERSIONS = {\n")
         for ver in data["versions"]:
             file.write(f"    \"{ver["version"]}\": {{name for name, data, in SONG_DATA.items() if data.version == \"{ver["version"]}\"}},\n")
+        file.write("}\n\nCATEGORIES = {\n")
         
         for cat in data["categories"]:
             file.write(f"    \"{cat["category"]}\": {{name for name, data, in SONG_DATA.items() if data.category == \"{cat["category"]}\"}},\n")
-
         file.write(f"    \"std\": {{name for name, data, in SONG_DATA.items() if data.type == \"std\"}},\n")
         file.write(f"    \"dx\": {{name for name, data, in SONG_DATA.items() if data.type == \"dx\"}},\n")
-        file.write("}")
+        file.write("}\n\ngroups = {**VERSIONS, **CATEGORIES}")
 
 with open("worlds/maimaidx/datagen/maiSongData.json", "w") as file:
     file.write(json.dumps(songList))

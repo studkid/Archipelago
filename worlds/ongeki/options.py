@@ -3,7 +3,7 @@ from dataclasses import dataclass
 
 class RegionVersion(Choice):
     """
-    Selects what game region your chunithm is on
+    Selects what game region your ongeki is on
     Omnimix includes all removed songs as well
     """
     option_japan = 0
@@ -35,7 +35,7 @@ class DuplicateSongPercentage(Range):
     """
     range_start = 0
     range_end = 100
-    default = 100
+    default = 75
     display_name = "Duplicate Song Percentage"
 
 class DifficultyOption(OptionSet):
@@ -68,18 +68,18 @@ class MaxLevel(Range):
     display_name = "Maximum Level"
 
 class SheetCountPercentage(Range):
-    """Percentage of filler item to be replaced with Map Progress."""
+    """Percentage of filler item to be replaced with Jewels."""
     range_start = 50
     range_end = 100
     default = 80
-    display_name = "Map Progress Percentage"
+    display_name = "Jewels Percentage"
 
 class SheetWinPercentage(Range):
-    """The percentage of Map Progress in the item pool that are needed to unlock the task chart."""
+    """The percentage of Jewels in the item pool that are needed to unlock the task chart."""
     range_start = 50
     range_end = 100
     default = 80
-    display_name = "Map Progress Needed to Win"
+    display_name = "Jewels Needed to Win"
 
 class IncludeSongsPercentage(Range):
     """
@@ -128,6 +128,7 @@ ongeki_option_groups = [
     ]),
     OptionGroup("Song Choice Settings", [
         RegionVersion,
+        VersionSelection,
         IncludeSongsPercentage,
         IncludeSongs,
         ExcludeSongs,

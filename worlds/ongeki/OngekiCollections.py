@@ -1,5 +1,5 @@
 from .items import SongData
-from .datagen.SongData import SONG_DATA, groups
+from .datagen.SongData import SONG_DATA, VERSIONS, groups
 from typing import Dict, List, Set
 from collections import ChainMap
 from BaseClasses import logging
@@ -9,7 +9,7 @@ class OngekiCollections:
     SHEET_CODE: int = 1
     logger = logging.getLogger("Ongeki")
 
-    regions: List[str] = ["jp", "intl", "omni"]
+    regions: List[str] = ["jp", "omni"]
 
     song_locations: Dict[str, int] = {}
     song_items: Dict[str, SongData] = {}

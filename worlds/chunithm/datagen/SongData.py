@@ -1885,7 +1885,7 @@ SONG_DATA: Dict[str, SongData] = {
     "RiZiNG ENERZY -Overclock-":  SongData(2058, "RiZiNG ENERZY -Overclock-", "None", "ORIGINAL", ['jp'], [4, 9.5, 13.7, 15.3, None]),
 }
 
-groups = {
+VERSIONS = {
     "CHUNITHM": {name for name, data, in SONG_DATA.items() if data.version == "CHUNITHM"},
     "CHUNITHM PLUS": {name for name, data, in SONG_DATA.items() if data.version == "CHUNITHM PLUS"},
     "AIR": {name for name, data, in SONG_DATA.items() if data.version == "AIR"},
@@ -1909,6 +1909,9 @@ groups = {
     "X-VERSE-X": {name for name, data, in SONG_DATA.items() if data.version == "X-VERSE-X"},
     "Mate": {name for name, data, in SONG_DATA.items() if data.version == "Mate"},
     "Mate Plus": {name for name, data, in SONG_DATA.items() if data.version == "Mate Plus"},
+}
+
+CATEGORIES = {
     "POPS & ANIME": {name for name, data, in SONG_DATA.items() if data.category == "POPS & ANIME"},
     "niconico": {name for name, data, in SONG_DATA.items() if data.category == "niconico"},
     "東方Project": {name for name, data, in SONG_DATA.items() if data.category == "東方Project"},
@@ -1917,3 +1920,5 @@ groups = {
     "ゲキマイ": {name for name, data, in SONG_DATA.items() if data.category == "ゲキマイ"},
     "ORIGINAL": {name for name, data, in SONG_DATA.items() if data.category == "ORIGINAL"},
 }
+
+groups = {**VERSIONS, **CATEGORIES}

@@ -1801,7 +1801,7 @@ SONG_DATA: Dict[str, SongData] = {
     "ガチ恋ラビリンス":  SongData(1989, "ガチ恋ラビリンス", "MAGiCAL", "オンゲキ＆CHUNITHM", "dx", ['jp'], [4, 7.5, 11.9, 13.8, None]),
 }
 
-groups = {
+VERSIONS = {
     "maimai": {name for name, data, in SONG_DATA.items() if data.version == "maimai"},
     "maimai PLUS": {name for name, data, in SONG_DATA.items() if data.version == "maimai PLUS"},
     "GreeN": {name for name, data, in SONG_DATA.items() if data.version == "GreeN"},
@@ -1830,6 +1830,9 @@ groups = {
     "CiRCLE": {name for name, data, in SONG_DATA.items() if data.version == "CiRCLE"},
     "CiRCLE PLUS": {name for name, data, in SONG_DATA.items() if data.version == "CiRCLE PLUS"},
     "MAGiCAL": {name for name, data, in SONG_DATA.items() if data.version == "MAGiCAL"},
+}
+
+CATEGORIES = {
     "POPS＆アニメ": {name for name, data, in SONG_DATA.items() if data.category == "POPS＆アニメ"},
     "niconico＆ボーカロイド": {name for name, data, in SONG_DATA.items() if data.category == "niconico＆ボーカロイド"},
     "東方Project": {name for name, data, in SONG_DATA.items() if data.category == "東方Project"},
@@ -1840,3 +1843,5 @@ groups = {
     "std": {name for name, data, in SONG_DATA.items() if data.type == "std"},
     "dx": {name for name, data, in SONG_DATA.items() if data.type == "dx"},
 }
+
+groups = {**VERSIONS, **CATEGORIES}

@@ -1223,7 +1223,7 @@ SONG_DATA: Dict[str, SongData] = {
     "伊邪那美":  SongData(1328, "伊邪那美", "Re:Fresh Act.2", "オンゲキ", ['jp'], [6, 10, 13.7, 15, None]),
 }
 
-groups = {
+VERSIONS = {
     "オンゲキ": {name for name, data, in SONG_DATA.items() if data.version == "オンゲキ"},
     "オンゲキ PLUS": {name for name, data, in SONG_DATA.items() if data.version == "オンゲキ PLUS"},
     "SUMMER": {name for name, data, in SONG_DATA.items() if data.version == "SUMMER"},
@@ -1234,6 +1234,9 @@ groups = {
     "bright MEMORY": {name for name, data, in SONG_DATA.items() if data.version == "bright MEMORY"},
     "Re:Fresh": {name for name, data, in SONG_DATA.items() if data.version == "Re:Fresh"},
     "Re:Fresh Act.2": {name for name, data, in SONG_DATA.items() if data.version == "Re:Fresh Act.2"},
+}
+
+CATEGORIES = {
     "オンゲキ": {name for name, data, in SONG_DATA.items() if data.category == "オンゲキ"},
     "POPS＆ANIME": {name for name, data, in SONG_DATA.items() if data.category == "POPS＆ANIME"},
     "niconico": {name for name, data, in SONG_DATA.items() if data.category == "niconico"},
@@ -1243,3 +1246,5 @@ groups = {
     "ボーナストラック": {name for name, data, in SONG_DATA.items() if data.category == "ボーナストラック"},
     "LUNATIC": {name for name, data, in SONG_DATA.items() if data.category == "LUNATIC"},
 }
+
+groups = {**VERSIONS, **CATEGORIES}
