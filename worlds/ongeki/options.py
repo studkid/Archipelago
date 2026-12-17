@@ -128,7 +128,6 @@ ongeki_option_groups = [
     ]),
     OptionGroup("Song Choice Settings", [
         RegionVersion,
-        VersionSelection,
         IncludeSongsPercentage,
         IncludeSongs,
         ExcludeSongs,
