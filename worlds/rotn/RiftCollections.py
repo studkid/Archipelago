@@ -176,6 +176,8 @@ class RotNCollections:
         "The Grim Reaper is a Live-Streamer": SongData(184, "The Grim Reaper is a Live-Streamer", "Hololive 2", 5, 11, 20, 26),
         "POP-TALK": SongData(185, "POP-TALK", "Hololive 2", 6, 12, 17, 23),
         "PSYCHO": SongData(186, "PSYCHO", "Hololive 2", 5, 13, 19, 27),
+        #Christmas 26'
+        "Six Feet Thunder": SongData(187, "Six Feet Thunder", "NecrodancerCrypt", 8, 14, 19, 26),
     }
 
     EXTRA_DATA: Dict[str, ExtraSongData] = {
