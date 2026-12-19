@@ -540,7 +540,6 @@ class RotNCollections:
         "Remix Rift": [],
         "Minigame": [],
         "Boss Battle": [],
-        "Custom": [],
         "Vanilla": [],
         "Base Songs": [],
     }
@@ -548,7 +547,7 @@ class RotNCollections:
     base_dlc = ["Dove", "Heph & Merlin", "Nocturna", "Suzu", "Necrodancer", "Boss Tracks"]
 
     for group in FREE_PACKS:
-        if group == "Boss":
+        if group == "Boss" or group == "Local" or group == "Workshop":
             continue
         groups[group] = []
 
@@ -574,14 +573,16 @@ class RotNCollections:
                 newGroup["Boss Battle"].append(name)
                 continue
             elif data.type == "Custom":
+                if "Custom" not in newGroup.keys():
+                    newGroup["Custom"] = []
                 newGroup["Custom"].append(name)
 
             if data.DLC == "Local":
-                if newGroup["Local"] is None:
+                if "Local" not in newGroup.keys():
                     newGroup["Local"] = []
                 newGroup["Local"].append(name)
             elif data.DLC == "Workshop":
-                if newGroup["Workshop"] is None:
+                if "Workshop" not in newGroup.keys():
                     newGroup["Workshop"] = []
                 newGroup["Workshop"].append(name)
             else:
@@ -614,14 +615,16 @@ class RotNCollections:
                 newGroup["Boss Battle"].append(name)
                 continue
             elif data.type == "Custom":
+                if "Custom" not in newGroup.keys():
+                    newGroup["Custom"] = []
                 newGroup["Custom"].append(name)
 
             if data.DLC == "Local":
-                if newGroup["Local"] is None:
+                if "Local" not in newGroup.keys():
                     newGroup["Local"] = []
                 newGroup["Local"].append(name)
             elif data.DLC == "Workshop":
-                if newGroup["Workshop"] is None:
+                if "Workshop" not in newGroup.keys():
                     newGroup["Workshop"] = []
                 newGroup["Workshop"].append(name)
             else:
