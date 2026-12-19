@@ -536,15 +536,12 @@ class RotNCollections:
         return health_items
 
     groups = {
-        "Song Item": [],
         "Rhythm Rift": [],
         "Remix Rift": [],
         "Minigame": [],
         "Boss Battle": [],
         "Custom": [],
         "Vanilla": [],
-        "Workshop": [],
-        "Local": [],
         "Base Songs": [],
     }
 
@@ -562,6 +559,7 @@ class RotNCollections:
     
     def getItemNameGroups(self) -> Dict[str, str]:
         newGroup = deepcopy(self.groups)
+        newGroup["Song Item"] = []
         
         for name, data in self.song_items.items():
             newGroup["Song Item"].append(name)
@@ -579,8 +577,12 @@ class RotNCollections:
                 newGroup["Custom"].append(name)
 
             if data.DLC == "Local":
+                if newGroup["Local"] is None:
+                    newGroup["Local"] = []
                 newGroup["Local"].append(name)
             elif data.DLC == "Workshop":
+                if newGroup["Workshop"] is None:
+                    newGroup["Workshop"] = []
                 newGroup["Workshop"].append(name)
             else:
                 newGroup["Vanilla"].append(name)
@@ -615,8 +617,12 @@ class RotNCollections:
                 newGroup["Custom"].append(name)
 
             if data.DLC == "Local":
+                if newGroup["Local"] is None:
+                    newGroup["Local"] = []
                 newGroup["Local"].append(name)
             elif data.DLC == "Workshop":
+                if newGroup["Workshop"] is None:
+                    newGroup["Workshop"] = []
                 newGroup["Workshop"].append(name)
             else:
                 newGroup["Vanilla"].append(name)
