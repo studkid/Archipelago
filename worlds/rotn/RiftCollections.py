@@ -398,16 +398,28 @@ class RotNCollections:
         for key, data in self.song_items.items():
             if data.DLC == "Minigame":
                 if options.include_minigames == 1 and data.diff_easy == 1:
+                    if 1 not in int_dict.keys():
+                        int_dict[1] = []
                     filtered_list.append(key)
+                    int_dict[1].append(key)
                 elif options.include_minigames == 2 and data.diff_easy == 0:
+                    if 1 not in int_dict.keys():
+                        int_dict[1] = []
                     filtered_list.append(key)
+                    int_dict[1].append(key)
                 continue
 
             if data.DLC == "Boss":
                 if options.include_boss_battle == 1 and data.diff_easy == 1:
+                    if 1 not in int_dict.keys():
+                        int_dict[1] = []
                     filtered_list.append(key)
+                    int_dict[1].append(key)
                 elif options.include_boss_battle == 2 and data.diff_easy == 0:
+                    if 1 not in int_dict.keys():
+                        int_dict[1] = []
                     filtered_list.append(key)
+                    int_dict[1].append(key)
                 continue
             
             if data.type == "Remix" and not options.include_remix:
@@ -460,7 +472,6 @@ class RotNCollections:
                 filtered_list.append(key)
                 continue
 
-        int_dict = {key: value for key, value in sorted(int_dict.items(), key=lambda item: item[0])}
         return filtered_list, highest_diff, lowest_diff
     
     def songMatchesDlcFilter(self, song: SongData, dlc_songs: Set[str]) -> bool:

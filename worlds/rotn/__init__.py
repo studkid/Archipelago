@@ -111,6 +111,7 @@ class RotNWorld(World):
         while True:
             self.int_dict = {}
             available_song_keys, self.highest_diff, self.lowest_diff = self.rift_collection.getSongsWithSettings(self.options, min_diff, max_diff, self.player_mod_data, self.int_dict)
+            self.int_dict = {key: value for key, value in sorted(self.int_dict.items(), key=lambda item: item[0])}
             available_song_keys = self.handle_plando(available_song_keys)
             self.song_diff_order = deepcopy(available_song_keys)
 
