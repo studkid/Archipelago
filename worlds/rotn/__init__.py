@@ -240,7 +240,10 @@ class RotNWorld(World):
         return RotNSongItem(name, self.player, song)
     
     def get_filler_item_name(self):
-        return self.random.choices([filler for filler in self.options.filler_weights.keys()], [weight for weight in self.options.filler_weights.values()], k=1)[0]
+        fillerWeights = self.options.filler_weights
+        if len(fillerWeights) <= 0:
+            fillerWeights = self.rift_collection.filler_weights
+        return self.random.choices([filler for filler in fillerWeights.keys()], [weight for weight in fillerWeights.values()], k=1)[0]
     
     def create_items(self) -> None:
         song_keys_in_pool = self.included_songs.copy()
@@ -290,12 +293,13 @@ class RotNWorld(World):
 
         # Trap fill
         trapWeights = self.options.trap_weights
-        trap_count = round(items_left * (self.options.trap_percentage.value / 100))
-        traps = self.random.choices([trap for trap in trapWeights.keys()], [weight for weight in trapWeights.values()], 
-                                    k = trap_count)
-        items_left -= trap_count
-        for trap in traps:
-            self.multiworld.itempool.append(self.create_item(trap))
+        if len(trapWeights) > 0:
+            trap_count = round(items_left * (self.options.trap_percentage.value / 100))
+            traps = self.random.choices([trap for trap in trapWeights.keys()], [weight for weight in trapWeights.values()], 
+                                        k = trap_count)
+            items_left -= trap_count
+            for trap in traps:
+                self.multiworld.itempool.append(self.create_item(trap))
 
         # Fill remaining filler
         for _ in range(0, items_left):
