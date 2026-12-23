@@ -496,11 +496,14 @@ class RotNCollections:
         if data.diff_impossible != None and "Impossible" in diffs and min_diff <= data.diff_impossible <= max_diff:
             return data.diff_impossible
 
+        self.logger.warning(f"getSongIntensity: Could not get intensity for {song} within range ({min_diff} {max_diff})\nIf you see this, something went very wrong.")
+        return 1
+
     def getSphereOneSongs(self, world, song_list: List[str]) -> List[str]:
         options = world.options
         lowest_diff = world.lowest_diff
         int_dict = world.int_dict
-        if options.starting_health.value >= 10 or not options.require_health.value: return song_list
+        if options.starting_health.value >= 10 or not options.require_health.value: return song_list, lowest_diff
 
         sphere_one_songs = []
 
