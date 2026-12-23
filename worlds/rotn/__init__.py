@@ -241,7 +241,7 @@ class RotNWorld(World):
         return RotNSongItem(name, self.player, song)
     
     def get_filler_item_name(self):
-        fillerWeights = self.options.filler_weights
+        fillerWeights = {key: value for key, value in self.options.filler_weights.items() if value > 0}
         if len(fillerWeights) <= 0:
             fillerWeights = self.rift_collection.filler_weights
         return self.random.choices([filler for filler in fillerWeights.keys()], [weight for weight in fillerWeights.values()], k=1)[0]
